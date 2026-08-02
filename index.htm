@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vishal Chouhan — Full-Stack Developer</title>
+<meta name="description" content="Vishal Chouhan — Full-Stack Developer & Competitive Programmer. B.Tech CSE, IIIT Agartala.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e14;
+    --bg-elevated: #0f141c;
+    --bg-card: #121822;
+    --border: #202a38;
+    --border-soft: #1a222e;
+    --text: #e8ecf1;
+    --text-muted: #8592a6;
+    --text-dim: #4d586a;
+    --cyan: #5eead4;
+    --cyan-dim: rgba(94,234,212,0.12);
+    --amber: #f5a623;
+    --amber-dim: rgba(245,166,35,0.12);
+    --green: #4ade80;
+    --red: #f87171;
+    --on-accent: #06141a;
+    --kw: #c792ea;
+    --fn: #5eead4;
+    --str: #4ade80;
+    --cm: #4d586a;
+    --shadow: rgba(0,0,0,0.6);
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', system-ui, sans-serif;
+    color-scheme: dark;
+  }
+
+  html[data-theme="light"]{
+    --bg: #f6f7fa;
+    --bg-elevated: #ffffff;
+    --bg-card: #ffffff;
+    --border: #e1e5ec;
+    --border-soft: #ebeef3;
+    --text: #16202e;
+    --text-muted: #5b6675;
+    --text-dim: #97a1b0;
+    --cyan: #0f766e;
+    --cyan-dim: rgba(15,118,110,0.09);
+    --amber: #b45309;
+    --amber-dim: rgba(180,83,9,0.09);
+    --green: #15803d;
+    --red: #b91c1c;
+    --on-accent: #ffffff;
+    --kw: #9333ea;
+    --fn: #0f766e;
+    --str: #15803d;
+    --cm: #97a1b0;
+    --shadow: rgba(30,41,59,0.12);
+    color-scheme: light;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--sans);
+    line-height:1.6;
+    overflow-x:hidden;
+    transition:background .35s ease, color .35s ease;
+  }
+  ::selection{background:var(--cyan-dim); color:var(--cyan);}
+
+  /* subtle grid backdrop */
+  body::before{
+    content:'';
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(var(--border-soft) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border-soft) 1px, transparent 1px);
+    background-size:56px 56px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 10%, transparent 70%);
+    opacity:0.35;
+    pointer-events:none;
+    z-index:0;
+    transition:background-image .35s ease;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 32px;}
+  section{position:relative; z-index:1;}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    border-bottom:1px solid transparent;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  header.scrolled{
+    background:color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  nav{
+    max-width:1100px; margin:0 auto; padding:18px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+  }
+  .logo{
+    font-family:var(--mono); font-weight:700; font-size:15px; color:var(--text);
+  }
+  .logo span{color:var(--cyan);}
+  .nav-right{display:flex; align-items:center; gap:22px;}
+  .nav-links{display:flex; gap:28px; list-style:none; font-family:var(--mono); font-size:13px; color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--cyan);}
+  .nav-links .idx{color:var(--text-dim); margin-right:2px;}
+  .nav-toggle{display:none;}
+
+  .theme-btn{
+    display:flex; align-items:center; justify-content:center;
+    width:36px; height:36px; border-radius:8px; border:1px solid var(--border);
+    background:var(--bg-card); color:var(--text-muted); cursor:pointer; transition:all .2s ease;
+  }
+  .theme-btn:hover{border-color:var(--cyan); color:var(--cyan);}
+  .theme-btn svg{width:16px; height:16px;}
+  .theme-btn .icon-moon{display:none;}
+  html[data-theme="light"] .theme-btn .icon-sun{display:none;}
+  html[data-theme="light"] .theme-btn .icon-moon{display:block;}
+
+  @media (max-width:720px){
+    .nav-links{position:fixed; top:60px; right:-100%; flex-direction:column; background:var(--bg-elevated); border:1px solid var(--border); border-radius:10px; padding:20px 28px; gap:18px; transition:right .3s ease; box-shadow:0 20px 40px var(--shadow);}
+    .nav-links.open{right:16px;}
+    .nav-toggle{display:block; background:none; border:1px solid var(--border); color:var(--text); font-family:var(--mono); padding:6px 10px; border-radius:6px; cursor:pointer;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    padding-top:110px; padding-bottom:40px;
+  }
+  .hero-grid{
+    display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;
+  }
+  @media (max-width:900px){ .hero-grid{grid-template-columns:1fr;} }
+
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; color:var(--cyan);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px; letter-spacing:.04em;
+  }
+  .eyebrow::before{content:''; width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 3px var(--cyan-dim); animation:pulse 2s infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+  h1{
+    font-family:var(--mono); font-weight:700;
+    font-size:clamp(32px, 5vw, 52px);
+    line-height:1.15; letter-spacing:-.01em;
+    margin-bottom:22px;
+  }
+  h1 .accent{color:var(--cyan);}
+  .hero-sub{
+    color:var(--text-muted); font-size:17px; max-width:520px; margin-bottom:34px;
+  }
+  .hero-sub b{color:var(--text); font-weight:600;}
+
+  .cta-row{display:flex; gap:16px; flex-wrap:wrap;}
+  .btn{
+    font-family:var(--mono); font-size:14px; padding:13px 24px; border-radius:8px;
+    display:inline-flex; align-items:center; gap:8px; transition:all .2s ease; border:1px solid transparent; cursor:pointer;
+  }
+  .btn-primary{background:var(--cyan); color:var(--on-accent); font-weight:700;}
+  .btn-primary:hover{filter:brightness(1.1); transform:translateY(-2px); box-shadow:0 8px 24px var(--cyan-dim);}
+  .btn-ghost{border-color:var(--border); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--cyan); color:var(--cyan); transform:translateY(-2px);}
+
+  .hint{margin-top:16px; font-family:var(--mono); font-size:11.5px; color:var(--text-dim);}
+  .hint kbd{border:1px solid var(--border); border-radius:4px; padding:1px 6px; color:var(--text-muted); font-family:var(--mono);}
+
+  /* terminal window */
+  .terminal{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px;
+    overflow:hidden; box-shadow:0 30px 60px -20px var(--shadow);
+  }
+  .term-bar{
+    display:flex; align-items:center; gap:8px; padding:12px 16px; background:var(--bg-elevated); border-bottom:1px solid var(--border);
+  }
+  .dot{width:11px; height:11px; border-radius:50%;}
+  .dot.r{background:#f87171;} .dot.y{background:#f5a623;} .dot.g{background:#4ade80;}
+  .term-title{margin-left:8px; font-family:var(--mono); font-size:12px; color:var(--text-dim);}
+  .term-body{padding:22px 22px 18px; font-family:var(--mono); font-size:13.5px; min-height:260px; max-height:360px; overflow-y:auto;}
+  .term-line{margin-bottom:10px; white-space:pre-wrap; word-break:break-word;}
+  .prompt{color:var(--cyan);}
+  .term-out{color:var(--text-muted);}
+  .term-out.hl{color:var(--amber);}
+  .term-out.err{color:var(--red);}
+  .cursor{display:inline-block; width:8px; height:15px; background:var(--cyan); vertical-align:middle; animation:blink 1s step-start infinite;}
+  @keyframes blink{50%{opacity:0;}}
+
+  .term-input-row{display:flex; align-items:center; gap:6px;}
+  .term-input-row .prompt{flex-shrink:0;}
+  .term-input{
+    flex:1; background:transparent; border:none; outline:none; color:var(--text);
+    font-family:var(--mono); font-size:13.5px; caret-color:var(--cyan); min-width:0;
+  }
+  .term-body::-webkit-scrollbar{width:6px;}
+  .term-body::-webkit-scrollbar-thumb{background:var(--border); border-radius:3px;}
+
+  .scroll-cue{
+    display:flex; justify-content:center; margin-top:34px; font-family:var(--mono); font-size:11px; color:var(--text-dim); flex-direction:column; align-items:center; gap:8px;
+  }
+  .scroll-cue .line{width:1px; height:30px; background:linear-gradient(var(--text-dim), transparent); animation:down 1.6s ease-in-out infinite;}
+  @keyframes down{0%{transform:scaleY(0); transform-origin:top;}50%{transform:scaleY(1); transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0); transform-origin:bottom;}}
+
+  /* ---------- SECTION HEADERS ---------- */
+  .section{padding:110px 0;}
+  .section-head{margin-bottom:52px;}
+  .tag{
+    font-family:var(--mono); font-size:12.5px; color:var(--amber); letter-spacing:.05em; margin-bottom:14px; display:block;
+  }
+  .section-title{
+    font-family:var(--mono); font-size:clamp(24px,3.4vw,34px); font-weight:700;
+  }
+  .reveal{opacity:0; transform:translateY(24px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid; grid-template-columns:1.3fr 1fr; gap:60px; align-items:start;}
+  @media (max-width:820px){.about-grid{grid-template-columns:1fr;}}
+  .about-text p{color:var(--text-muted); margin-bottom:16px; font-size:15.5px;}
+  .about-text b{color:var(--text); font-weight:600;}
+  .stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+  .stat-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:20px;
+    transition:border-color .3s ease, transform .3s ease;
+  }
+  .stat-card:hover{border-color:var(--cyan); transform:translateY(-2px);}
+  .stat-num{font-family:var(--mono); font-size:28px; font-weight:700; color:var(--cyan);}
+  .stat-label{font-size:12.5px; color:var(--text-muted); margin-top:4px;}
+
+  /* ---------- SKILLS ---------- */
+  .code-block{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:28px 30px;
+    font-family:var(--mono); font-size:14px; overflow-x:auto;
+  }
+  .code-block .ln{color:var(--text-dim); display:inline-block; width:22px; user-select:none;}
+  .kw{color:var(--kw);} .fn{color:var(--fn);} .str{color:var(--str);} .cm{color:var(--cm);}
+  .code-line{white-space:pre;}
+
+  .tags-row{display:flex; flex-wrap:wrap; gap:10px; margin-top:28px;}
+  .pill{
+    font-family:var(--mono); font-size:12.5px; padding:8px 14px; border-radius:20px;
+    border:1px solid var(--border); color:var(--text-muted); transition:all .2s;
+  }
+  .pill:hover{border-color:var(--amber); color:var(--amber);}
+
+  /* ---------- PROJECTS ---------- */
+  .project-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; margin-bottom:26px; overflow:hidden;
+    transition:border-color .25s ease, transform .25s ease, box-shadow .25s ease;
+  }
+  .project-card:hover{border-color:var(--cyan); transform:translateY(-3px); box-shadow:0 20px 40px var(--shadow);}
+  .proj-bar{
+    display:flex; align-items:center; gap:8px; padding:11px 18px; background:var(--bg-elevated); border-bottom:1px solid var(--border);
+  }
+  .proj-file{margin-left:8px; font-family:var(--mono); font-size:12.5px; color:var(--text-muted);}
+  .proj-body{padding:26px 28px 28px;}
+  .proj-title{font-family:var(--mono); font-size:19px; font-weight:700; margin-bottom:8px;}
+  .proj-desc{color:var(--text-muted); font-size:14.5px; margin-bottom:16px; max-width:640px;}
+  .proj-bullets{list-style:none; margin-bottom:18px;}
+  .proj-bullets li{
+    color:var(--text-muted); font-size:14px; margin-bottom:8px; padding-left:18px; position:relative;
+  }
+  .proj-bullets li::before{content:'▸'; position:absolute; left:0; color:var(--cyan);}
+  .proj-bullets b{color:var(--text); font-weight:600;}
+  .proj-footer{display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;}
+  .proj-tech{display:flex; flex-wrap:wrap; gap:8px;}
+  .tech-tag{font-family:var(--mono); font-size:11.5px; padding:4px 10px; border-radius:5px; background:var(--cyan-dim); color:var(--cyan);}
+  .proj-links{display:flex; gap:18px; font-family:var(--mono); font-size:13px;}
+  .proj-links a{color:var(--text-muted); display:flex; align-items:center; gap:6px; transition:color .2s;}
+  .proj-links a:hover{color:var(--amber);}
+
+  /* ---------- CP STATS ---------- */
+  .cp-grid{display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;}
+  @media (max-width:760px){.cp-grid{grid-template-columns:1fr;}}
+  .cp-card{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:26px;
+    position:relative; overflow:hidden; transition:transform .3s ease, border-color .3s ease;
+  }
+  .cp-card:hover{transform:translateY(-3px); border-color:var(--cyan);}
+  .cp-card::after{
+    content:''; position:absolute; top:-40%; right:-40%; width:160px; height:160px; border-radius:50%;
+    background:radial-gradient(circle, var(--glow, var(--cyan-dim)), transparent 70%);
+  }
+  .cp-platform{font-family:var(--mono); font-size:13px; color:var(--text-muted); margin-bottom:6px; display:flex; align-items:center; justify-content:space-between;}
+  .cp-badge{font-size:10.5px; padding:2px 8px; border-radius:4px; border:1px solid var(--border); color:var(--text-dim);}
+  .cp-rating{font-family:var(--mono); font-size:40px; font-weight:800; color:var(--text); margin:6px 0 4px;}
+  .cp-meta{font-size:13px; color:var(--text-muted);}
+  .cp-bar-track{height:6px; border-radius:4px; background:var(--bg-elevated); margin-top:16px; overflow:hidden;}
+  .cp-bar-fill{height:100%; width:0; border-radius:4px; transition:width 1.4s cubic-bezier(.16,1,.3,1);}
+
+  /* ---------- EDUCATION ---------- */
+  .edu-item{
+    display:grid; grid-template-columns:140px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid var(--border-soft);
+  }
+  .edu-item:last-child{border-bottom:none;}
+  .edu-year{font-family:var(--mono); color:var(--amber); font-size:13.5px;}
+  .edu-school{font-weight:600; font-size:16px; margin-bottom:4px;}
+  .edu-detail{color:var(--text-muted); font-size:14px;}
+  @media (max-width:600px){.edu-item{grid-template-columns:1fr; gap:6px;}}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  .contact-term{
+    background:var(--bg-card); border:1px solid var(--border); border-radius:12px; padding:40px 44px;
+    text-align:center;
+  }
+  .contact-term .prompt-line{font-family:var(--mono); color:var(--cyan); font-size:14px; margin-bottom:18px;}
+  .contact-title{font-family:var(--mono); font-size:clamp(22px,3vw,32px); font-weight:700; margin-bottom:14px;}
+  .contact-sub{color:var(--text-muted); margin-bottom:30px;}
+  .contact-links{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+
+  footer{padding:34px 0 50px; text-align:center; font-family:var(--mono); font-size:12.5px; color:var(--text-dim);}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header id="siteHeader">
+  <nav>
+    <div class="logo">~/<span>vishal</span></div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#about"><span class="idx">01</span>about</a></li>
+      <li><a href="#skills"><span class="idx">02</span>skills</a></li>
+      <li><a href="#projects"><span class="idx">03</span>projects</a></li>
+      <li><a href="#cp"><span class="idx">04</span>cp_stats</a></li>
+      <li><a href="#contact"><span class="idx">05</span>contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="theme-btn" id="themeToggle" aria-label="Toggle light and dark mode" title="Toggle theme (T)">
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="nav-toggle" id="navToggle">menu</button>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">AVAILABLE FOR INTERNSHIPS &amp; COLLABORATIONS</div>
+        <h1>Vishal Chouhan<br>builds backends that<br>don't <span class="accent">break</span>.</h1>
+        <p class="hero-sub">
+          <b>Full-Stack Developer</b> and <b>competitive programmer</b> studying CSE at IIIT Agartala.
+          I design REST APIs, wrangle databases, and solve algorithmic problems for fun — sometimes at the same time.
+        </p>
+        <div class="cta-row">
+          <a href="#projects" class="btn btn-primary">View projects →</a>
+          <a href="resume.pdf" download class="btn btn-ghost">Download résumé</a>
+        </div>
+        <p class="hint">tip: press <kbd>T</kbd> for light mode · press <kbd>/</kbd> to type a command in the terminal →</p>
+      </div>
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+          <span class="term-title">vishal@iiita: ~</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="section wrap" id="about">
+    <div class="section-head reveal">
+      <span class="tag">01 / ABOUT</span>
+      <h2 class="section-title">Whoami</h2>
+    </div>
+    <div class="about-grid reveal">
+      <div class="about-text">
+        <p>I'm a second-year <b>B.Tech Computer Science</b> student at the <b>Indian Institute of Information Technology, Agartala</b>, currently holding an <b>8.5 CGPA</b> through the 4th semester.</p>
+        <p>My work sits mostly on the backend — <b>Node.js, Express, and REST APIs</b> — but I ship full products, from authentication and database design to the React interfaces on top. I like building things that aggregate data cleanly, like a dashboard that pulls stats from three different competitive-programming judges into one view.</p>
+        <p>Outside of coursework, I compete on <b>Codeforces, CodeChef, and LeetCode</b>, with 500+ problems solved across the three platforms. I'm based in Harda, Madhya Pradesh, India.</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card"><div class="stat-num">8.5</div><div class="stat-label">CGPA (till 4th sem)</div></div>
+        <div class="stat-card"><div class="stat-num">500+</div><div class="stat-label">Problems solved</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">Full-stack projects shipped</div></div>
+        <div class="stat-card"><div class="stat-num">2028</div><div class="stat-label">Expected graduation</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section class="section wrap" id="skills">
+    <div class="section-head reveal">
+      <span class="tag">02 / STACK</span>
+      <h2 class="section-title">Tech stack</h2>
+    </div>
+    <div class="reveal">
+      <div class="code-block">
+<div class="code-line"><span class="ln">1</span><span class="kw">import</span> { C, Cpp, JavaScript } <span class="kw">from</span> <span class="str">'./languages'</span>;</div>
+<div class="code-line"><span class="ln">2</span><span class="kw">import</span> { HTML, CSS, JavaScript <span class="kw">as</span> JS } <span class="kw">from</span> <span class="str">'./frontend'</span>;</div>
+<div class="code-line"><span class="ln">3</span><span class="kw">import</span> { NodeJS, Express } <span class="kw">from</span> <span class="str">'./backend'</span>;</div>
+<div class="code-line"><span class="ln">4</span><span class="kw">import</span> { MongoDB, SQL } <span class="kw">from</span> <span class="str">'./databases'</span>;</div>
+<div class="code-line"><span class="ln">5</span></div>
+<div class="code-line"><span class="ln">6</span><span class="cm">// core concepts, always loaded</span></div>
+<div class="code-line"><span class="ln">7</span><span class="kw">const</span> <span class="fn">foundations</span> = [<span class="str">'DSA'</span>, <span class="str">'OOP'</span>, <span class="str">'DBMS'</span>];</div>
+      </div>
+      <div class="tags-row">
+        <span class="pill">Git</span>
+        <span class="pill">VS Code</span>
+        <span class="pill">C++ STL</span>
+        <span class="pill">Passport.js</span>
+        <span class="pill">Drizzle ORM</span>
+        <span class="pill">JWT</span>
+        <span class="pill">Zod</span>
+        <span class="pill">Docker</span>
+        <span class="pill">PostgreSQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="section wrap" id="projects">
+    <div class="section-head reveal">
+      <span class="tag">03 / WORK</span>
+      <h2 class="section-title">Selected projects</h2>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">traworld.js</span></div>
+      <div class="proj-body">
+        <div class="proj-title">Traworld — Airbnb Clone</div>
+        <div class="proj-desc">A full-stack travel-stay booking platform inspired by Airbnb: list, discover, and review properties.</div>
+        <ul class="proj-bullets">
+          <li>Backend Airbnb-style app with full <b>CRUD</b> for property listings.</li>
+          <li>Review system with authenticated create/delete, plus a responsive UI with property cards, dynamic filters, and an interactive map.</li>
+          <li>Ownership-based access control via <b>Passport.js</b>, restricting edits to rightful owners.</li>
+        </ul>
+        <div class="proj-footer">
+          <div class="proj-tech">
+            <span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Passport.js</span><span class="tech-tag">REST API</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://traworld.onrender.com/listings" target="_blank" rel="noopener">↗ Live demo</a>
+            <a href="https://github.com/VishalChouhan17/Traworld" target="_blank" rel="noopener">⌥ Source</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">cp-tracker.js</span></div>
+      <div class="proj-body">
+        <div class="proj-title">Competitive Programming Tracker</div>
+        <div class="proj-desc">A unified dashboard pulling one programmer's stats from multiple judges into a single view.</div>
+        <ul class="proj-bullets">
+          <li>Aggregates ratings and problem-solving stats from <b>LeetCode, Codeforces, and CodeChef</b> via public APIs — cutting manual tracking effort by roughly <b>100%</b>.</li>
+          <li>Dynamic DOM manipulation with async API calls and real-time rendering.</li>
+          <li>Responsive UI built for smooth cross-platform comparison.</li>
+        </ul>
+        <div class="proj-footer">
+          <div class="proj-tech">
+            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://cp-tracker-g7uc.onrender.com" target="_blank" rel="noopener">↗ Live demo</a>
+            <a href="https://github.com/VishalChouhan17/CP-TRACKER" target="_blank" rel="noopener">⌥ Source</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">url-shortener.js</span></div>
+      <div class="proj-body">
+        <div class="proj-title">URL Shortener Backend</div>
+        <div class="proj-desc">A RESTful backend service that shortens URLs with secure, persistent storage and authenticated access.</div>
+        <ul class="proj-bullets">
+          <li>Built with <b>Node.js/Express</b> and <b>PostgreSQL</b>, managed through <b>Drizzle ORM</b>.</li>
+          <li><b>JWT</b>-based authentication and <b>Zod</b> schema validation on every route.</li>
+          <li>Collision-resistant short codes via <b>nanoid</b>; containerized with <b>Docker</b> for reproducible deploys.</li>
+        </ul>
+        <div class="proj-footer">
+          <div class="proj-tech">
+            <span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Drizzle ORM</span><span class="tech-tag">JWT</span><span class="tech-tag">Zod</span><span class="tech-tag">Docker</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/VishalChouhan17/url-shortener-backend" target="_blank" rel="noopener">⌥ Source</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CP STATS -->
+  <section class="section wrap" id="cp">
+    <div class="section-head reveal">
+      <span class="tag">04 / COMPETITIVE PROGRAMMING</span>
+      <h2 class="section-title">Judge ratings</h2>
+    </div>
+    <div class="cp-grid reveal">
+      <div class="cp-card" style="--glow: rgba(94,234,212,0.18)">
+        <div class="cp-platform">Codeforces <span class="cp-badge">Div. 3/4</span></div>
+        <div class="cp-rating" data-target="967">0</div>
+        <div class="cp-meta">200+ problems solved</div>
+        <div class="cp-bar-track"><div class="cp-bar-fill" data-width="48" style="background:var(--cyan)"></div></div>
+      </div>
+      <div class="cp-card" style="--glow: rgba(245,166,35,0.18)">
+        <div class="cp-platform">CodeChef <span class="cp-badge">max rating</span></div>
+        <div class="cp-rating" data-target="1370">0</div>
+        <div class="cp-meta">Regular Starters contestant</div>
+        <div class="cp-bar-track"><div class="cp-bar-fill" data-width="68" style="background:var(--amber)"></div></div>
+      </div>
+      <div class="cp-card" style="--glow: rgba(74,222,128,0.18)">
+        <div class="cp-platform">LeetCode <span class="cp-badge">max rating</span></div>
+        <div class="cp-rating" data-target="1521">0</div>
+        <div class="cp-meta">300+ problems solved</div>
+        <div class="cp-bar-track"><div class="cp-bar-fill" data-width="76" style="background:var(--green)"></div></div>
+      </div>
+    </div>
+    <p class="reveal" style="margin-top:22px; color:var(--text-muted); font-size:14px; font-family:var(--mono);">
+      // topics covered: arrays, strings, DP, trees, graphs, backtracking, sliding window, binary search, heaps, hashing
+    </p>
+  </section>
+
+  <!-- EDUCATION -->
+  <section class="section wrap" id="education">
+    <div class="section-head reveal">
+      <span class="tag">— / EDUCATION</span>
+      <h2 class="section-title">Academic background</h2>
+    </div>
+    <div class="reveal">
+      <div class="edu-item">
+        <div class="edu-year">2024 – 2028</div>
+        <div>
+          <div class="edu-school">Indian Institute of Information Technology, Agartala</div>
+          <div class="edu-detail">B.Tech in Computer Science &amp; Engineering · CGPA: 8.5 (till 4th sem)</div>
+        </div>
+      </div>
+      <div class="edu-item">
+        <div class="edu-year">2023</div>
+        <div>
+          <div class="edu-school">Jawahar Navodaya Vidyalaya, Harda</div>
+          <div class="edu-detail">Senior Secondary (XII) · 89%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section wrap" id="contact">
+    <div class="contact-term reveal">
+      <div class="prompt-line">$ contact --init</div>
+      <div class="contact-title">Let's build something together.</div>
+      <p class="contact-sub">Open to internships, freelance backend work, and interesting problems.</p>
+      <div class="contact-links">
+        <a href="mailto:vishal.chouhan2028@gmail.com" class="btn btn-primary">Email me</a>
+        <a href="tel:+918103606544" class="btn btn-ghost">+91-8103606544</a>
+        <a href="https://github.com/VishalChouhan17" target="_blank" rel="noopener" class="btn btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 Vishal Chouhan — built with HTML, CSS &amp; a little too much coffee.
+</footer>
+
+<script>
+  // ---------- THEME ----------
+  const rootEl = document.documentElement;
+  const themeToggle = document.getElementById('themeToggle');
+  let currentTheme = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  applyTheme(currentTheme, false);
+
+  function applyTheme(theme, announce){
+    currentTheme = theme;
+    rootEl.setAttribute('data-theme', theme);
+    if (announce) printThemeChangeToTerminal(theme);
+  }
+  function toggleTheme(){
+    applyTheme(currentTheme === 'dark' ? 'light' : 'dark', true);
+  }
+  themeToggle?.addEventListener('click', toggleTheme);
+
+  // ---------- HEADER SCROLL ----------
+  const header = document.getElementById('siteHeader');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 20);
+  }, { passive: true });
+
+  // ---------- MOBILE NAV ----------
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle?.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---------- REVEAL ON SCROLL ----------
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // ---------- CP COUNT-UP ----------
+  const cpCards = document.querySelectorAll('.cp-card');
+  const cpObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const card = entry.target;
+      const numEl = card.querySelector('.cp-rating');
+      const barEl = card.querySelector('.cp-bar-fill');
+      const target = parseInt(numEl.dataset.target, 10);
+      const width = barEl.dataset.width;
+      barEl.style.width = width + '%';
+      if (reduceMotion) {
+        numEl.textContent = target;
+      } else {
+        const duration = 1200;
+        const startTime = performance.now();
+        function tick(now) {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          numEl.textContent = Math.round(eased * target);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+      cpObserver.unobserve(card);
+    });
+  }, { threshold: 0.4 });
+  cpCards.forEach(c => cpObserver.observe(c));
+
+  // ---------- INTERACTIVE TERMINAL ----------
+  const termBody = document.getElementById('termBody');
+  const introScript = [
+    { type: 'cmd', text: 'whoami' },
+    { type: 'out', text: 'vishal_chouhan' },
+    { type: 'cmd', text: 'cat role.txt' },
+    { type: 'out', text: 'Full-Stack Developer · Competitive Programmer' },
+    { type: 'cmd', text: 'git log --oneline -3' },
+    { type: 'out', text: 'a1b2c3d  feat: dockerize url-shortener' },
+    { type: 'out', text: 'e4f5g6h  fix: ownership checks on Traworld' },
+    { type: 'out', text: 'i7j8k9l  feat: aggregate CF/CC/LC stats' },
+    { type: 'cmd', text: 'echo $STATUS' },
+    { type: 'out', text: 'Open to opportunities ✓', hl: true },
+  ];
+
+  const commandHistory = [];
+  let historyIndex = -1;
+
+  const commands = {
+    help: () => [
+      'available commands:',
+      '  about      — who I am',
+      '  skills     — my tech stack',
+      '  projects   — things I have built',
+      '  cp         — competitive programming stats',
+      '  education  — academic background',
+      '  contact    — get in touch',
+      '  resume     — download my résumé',
+      '  theme      — toggle light / dark mode',
+      '  clear      — clear the terminal',
+      '  help       — show this again',
+    ],
+    about: () => [
+      'B.Tech CSE @ IIIT Agartala (2024–2028), CGPA 8.5.',
+      'Backend-leaning full-stack dev. Based in Harda, Madhya Pradesh, India.',
+    ],
+    skills: () => [
+      'languages : C, C++, JavaScript',
+      'frontend  : HTML, CSS, JavaScript',
+      'backend   : Node.js, Express.js',
+      'databases : MongoDB, SQL',
+      'tools     : Git, Docker, VS Code, C++ STL',
+    ],
+    projects: () => [
+      '1. Traworld — Airbnb clone (React, Node, MongoDB)',
+      '2. CP Tracker — multi-platform stats dashboard',
+      '3. URL Shortener — Node/Express/Postgres backend',
+      'scroll to #projects or type a project number for a link.',
+    ],
+    cp: () => [
+      'codeforces : 967  (200+ solved, Div 3/4)',
+      'codechef   : 1370 (max, Regular Starters)',
+      'leetcode   : 1521 (max, 300+ solved)',
+    ],
+    education: () => [
+      'IIIT Agartala        — B.Tech CSE, 2024–2028, CGPA 8.5',
+      'JNV Harda             — Senior Secondary (XII), 2023, 89%',
+    ],
+    contact: () => [
+      'email  : vishal.chouhan2028@gmail.com',
+      'phone  : +91-8103606544',
+      'github : github.com/VishalChouhan17',
+    ],
+    resume: () => {
+      const a = document.createElement('a');
+      a.href = 'resume.pdf'; a.download = '';
+      document.body.appendChild(a); a.click(); a.remove();
+      return ['downloading resume.pdf ...'];
+    },
+    theme: () => {
+      toggleTheme();
+      return [`switched to ${currentTheme} mode.`];
+    },
+    clear: () => { termBody.innerHTML = ''; return null; },
+    sudo: () => ['nice try. permission denied — this terminal only makes tea, not root access.'],
+  };
+
+  function appendLine(text, cls){
+    const div = document.createElement('div');
+    div.className = 'term-line term-out' + (cls ? ' ' + cls : '');
+    div.textContent = text;
+    termBody.appendChild(div);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  function appendCmdEcho(text){
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="prompt">$ </span>' + text.replace(/</g,'&lt;');
+    termBody.appendChild(div);
+  }
+
+  function runCommand(raw){
+    const cmd = raw.trim().toLowerCase();
+    appendCmdEcho(raw);
+    if (!cmd) return;
+    commandHistory.push(raw);
+    historyIndex = commandHistory.length;
+    if (commands[cmd]) {
+      const out = commands[cmd]();
+      if (out) out.forEach(line => appendLine(line));
+    } else {
+      appendLine(`command not found: ${cmd} — type 'help' for a list of commands.`, 'err');
+    }
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  function mountInputLine(){
+    const row = document.createElement('div');
+    row.className = 'term-line term-input-row';
+    row.innerHTML = '<span class="prompt">$</span>';
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.className = 'term-input';
+    input.setAttribute('autocomplete', 'off');
+    input.setAttribute('spellcheck', 'false');
+    input.setAttribute('aria-label', 'Terminal command input');
+    row.appendChild(input);
+    termBody.appendChild(row);
+    input.focus();
+
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        const val = input.value;
+        input.value = '';
+        row.remove();
+        runCommand(val);
+        mountInputLine();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (historyIndex > 0) { historyIndex--; input.value = commandHistory[historyIndex] || ''; }
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (historyIndex < commandHistory.length - 1) { historyIndex++; input.value = commandHistory[historyIndex] || ''; }
+        else { historyIndex = commandHistory.length; input.value = ''; }
+      }
+    });
+
+    window._focusTerminalInput = () => input.focus();
+  }
+
+  function printThemeChangeToTerminal(theme){
+    // if the live input row exists, print a status line above it
+    const inputRow = termBody.querySelector('.term-input-row');
+    const div = document.createElement('div');
+    div.className = 'term-line term-out hl';
+    div.textContent = `[theme] switched to ${theme} mode`;
+    if (inputRow) termBody.insertBefore(div, inputRow); else termBody.appendChild(div);
+    termBody.scrollTop = termBody.scrollHeight;
+  }
+
+  async function typeIntroLine(entry){
+    if (entry.type === 'cmd') {
+      const div = document.createElement('div');
+      div.className = 'term-line';
+      div.innerHTML = '<span class="prompt">$ </span><span class="cmd-text"></span><span class="cursor"></span>';
+      termBody.appendChild(div);
+      const target = div.querySelector('.cmd-text');
+      if (reduceMotion) {
+        target.textContent = entry.text;
+      } else {
+        for (let i = 0; i < entry.text.length; i++) {
+          target.textContent += entry.text[i];
+          await new Promise(r => setTimeout(r, 26));
+        }
+      }
+      div.querySelector('.cursor')?.remove();
+    } else {
+      appendLine(entry.text, entry.hl ? 'hl' : '');
+    }
+    if (!reduceMotion) await new Promise(r => setTimeout(r, entry.type === 'cmd' ? 160 : 230));
+  }
+
+  async function runIntro(){
+    for (const entry of introScript) await typeIntroLine(entry);
+    mountInputLine();
+  }
+  runIntro();
+
+  // ---------- GLOBAL SHORTCUTS ----------
+  document.addEventListener('keydown', (e) => {
+    const activeTag = document.activeElement?.tagName;
+    const typing = activeTag === 'INPUT' || activeTag === 'TEXTAREA';
+    if (e.key === '/' && !typing) {
+      e.preventDefault();
+      document.getElementById('cp')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+      document.querySelector('.terminal')?.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+      window._focusTerminalInput?.();
+    } else if ((e.key === 't' || e.key === 'T') && !typing) {
+      toggleTheme();
+    }
+  });
+</script>
+
+</body>
+</html>
