@@ -426,78 +426,155 @@
     </div>
   </section>
 
-  <!-- PROJECTS -->
-  <section class="section wrap" id="projects">
-    <div class="section-head reveal">
-      <span class="tag">03 / WORK</span>
-      <h2 class="section-title">Selected projects</h2>
+  ```html
+<section class="section wrap" id="projects">
+  <div class="section-head reveal">
+    <span class="tag">03 / WORK</span>
+    <h2 class="section-title">Selected projects</h2>
+  </div>
+
+  <!-- Traworld -->
+  <div class="project-card reveal">
+    <div class="proj-bar">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span class="proj-file">traworld.js</span>
     </div>
 
-    <div class="project-card reveal">
-      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">traworld.js</span></div>
-      <div class="proj-body">
-        <div class="proj-title">Traworld — Airbnb Clone</div>
-        <div class="proj-desc">A full-stack travel-stay booking platform inspired by Airbnb: list, discover, and review properties.</div>
-        <ul class="proj-bullets">
-          <li>Backend Airbnb-style app with full <b>CRUD</b> for property listings.</li>
-          <li>Review system with authenticated create/delete, plus a responsive UI with property cards, dynamic filters, and an interactive map.</li>
-          <li>Ownership-based access control via <b>Passport.js</b>, restricting edits to rightful owners.</li>
-        </ul>
-        <div class="proj-footer">
-          <div class="proj-tech">
-            <span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Passport.js</span><span class="tech-tag">REST API</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://traworld.onrender.com/listings" target="_blank" rel="noopener">↗ Live demo</a>
-            <a href="https://github.com/VishalChouhan17/Traworld" target="_blank" rel="noopener">⌥ Source</a>
-          </div>
+    <div class="proj-body">
+      <div class="proj-title">Traworld</div>
+
+      <div class="proj-desc">
+        A full-stack travel-stay booking platform inspired by Airbnb,
+        enabling users to list, discover and review properties.
+      </div>
+
+      <ul class="proj-bullets">
+        <li>
+          Built a full-stack travel application with complete
+          <b>CRUD</b> functionality, allowing users to create, update
+          and delete their own property listings.
+        </li>
+
+        <li>
+          Implemented <b>search and filtering</b> by destination,
+          along with an interactive map showing the distance from the
+          user's current location to each listing.
+        </li>
+
+        <li>
+          Integrated an <b>AI-powered assistant</b> to help users plan
+          destinations and travel itineraries conversationally.
+        </li>
+
+        <li>
+          Developed an authenticated <b>review system</b> and secure
+          ownership-based access control using <b>Passport.js</b>,
+          restricting listing edits and review moderation to rightful owners.
+        </li>
+      </ul>
+
+      <div class="proj-footer">
+        <div class="proj-tech">
+          <span class="tech-tag">EJS</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">Express.js</span>
+          <span class="tech-tag">MongoDB</span>
+          <span class="tech-tag">Passport.js</span>
+          <span class="tech-tag">REST API</span>
+        </div>
+
+        <div class="proj-links">
+          <a
+            href="https://traworld-e3pz.onrender.com"
+            target="_blank"
+            rel="noopener"
+          >
+            ↗ Live demo
+          </a>
+
+          <a
+            href="https://github.com/VishalChouhan17/Traworld"
+            target="_blank"
+            rel="noopener"
+          >
+            ⌥ Source
+          </a>
         </div>
       </div>
     </div>
+  </div>
 
-    <div class="project-card reveal">
-      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">cp-tracker.js</span></div>
-      <div class="proj-body">
-        <div class="proj-title">Competitive Programming Tracker</div>
-        <div class="proj-desc">A unified dashboard pulling one programmer's stats from multiple judges into a single view.</div>
-        <ul class="proj-bullets">
-          <li>Aggregates ratings and problem-solving stats from <b>LeetCode, Codeforces, and CodeChef</b> via public APIs — cutting manual tracking effort by roughly <b>100%</b>.</li>
-          <li>Dynamic DOM manipulation with async API calls and real-time rendering.</li>
-          <li>Responsive UI built for smooth cross-platform comparison.</li>
-        </ul>
-        <div class="proj-footer">
-          <div class="proj-tech">
-            <span class="tech-tag">HTML</span><span class="tech-tag">CSS</span><span class="tech-tag">JavaScript</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://cp-tracker-g7uc.onrender.com" target="_blank" rel="noopener">↗ Live demo</a>
-            <a href="https://github.com/VishalChouhan17/CP-TRACKER" target="_blank" rel="noopener">⌥ Source</a>
-          </div>
+
+  <!-- SnapLink -->
+  <div class="project-card reveal">
+    <div class="proj-bar">
+      <span class="dot r"></span>
+      <span class="dot y"></span>
+      <span class="dot g"></span>
+      <span class="proj-file">snaplink.js</span>
+    </div>
+
+    <div class="proj-body">
+      <div class="proj-title">SnapLink – URL Shortener</div>
+
+      <div class="proj-desc">
+        A full-stack URL shortener with user authentication, a personal
+        dashboard, QR code generation and link analytics.
+      </div>
+
+      <ul class="proj-bullets">
+        <li>
+          Built a full-stack URL shortening platform using
+          <b>React.js</b> and <b>Node.js</b>, featuring secure user
+          login and registration routes for authenticated access.
+        </li>
+
+        <li>
+          Designed a personal dashboard allowing users to
+          <b>view, search and manage</b> their created URLs with
+          real-time analytics for tracking clicks and link performance.
+        </li>
+
+        <li>
+          Integrated dynamic <b>QR code generation</b> for every
+          shortened link and implemented persistent relational data
+          storage using <b>PostgreSQL</b> with <b>Drizzle ORM</b>.
+        </li>
+      </ul>
+
+      <div class="proj-footer">
+        <div class="proj-tech">
+          <span class="tech-tag">React.js</span>
+          <span class="tech-tag">Node.js</span>
+          <span class="tech-tag">PostgreSQL</span>
+          <span class="tech-tag">Drizzle ORM</span>
+        </div>
+
+        <div class="proj-links">
+          <a
+            href="https://snap-link1.vercel.app"
+            target="_blank"
+            rel="noopener"
+          >
+            ↗ Live demo
+          </a>
+
+          <a
+            href="https://github.com/VishalChouhan17/SnapLink"
+            target="_blank"
+            rel="noopener"
+          >
+            ⌥ Source
+          </a>
         </div>
       </div>
     </div>
+  </div>
+</section>
+```
 
-    <div class="project-card reveal">
-      <div class="proj-bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="proj-file">url-shortener.js</span></div>
-      <div class="proj-body">
-        <div class="proj-title">URL Shortener Backend</div>
-        <div class="proj-desc">A RESTful backend service that shortens URLs with secure, persistent storage and authenticated access.</div>
-        <ul class="proj-bullets">
-          <li>Built with <b>Node.js/Express</b> and <b>PostgreSQL</b>, managed through <b>Drizzle ORM</b>.</li>
-          <li><b>JWT</b>-based authentication and <b>Zod</b> schema validation on every route.</li>
-          <li>Collision-resistant short codes via <b>nanoid</b>; containerized with <b>Docker</b> for reproducible deploys.</li>
-        </ul>
-        <div class="proj-footer">
-          <div class="proj-tech">
-            <span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">PostgreSQL</span><span class="tech-tag">Drizzle ORM</span><span class="tech-tag">JWT</span><span class="tech-tag">Zod</span><span class="tech-tag">Docker</span>
-          </div>
-          <div class="proj-links">
-            <a href="https://github.com/VishalChouhan17/url-shortener-backend" target="_blank" rel="noopener">⌥ Source</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- CP STATS -->
   <section class="section wrap" id="cp">
